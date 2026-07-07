@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Gastrobar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#fff6e6;
+    --papel-alt:#ffefd2;
+    --tinta:#2b2621;
+    --tinta-suave:#6b6259;
+    --naranja:#ff7a3d;
+    --naranja-fuerte:#f0621f;
+    --teal:#146b66;
+    --teal-suave:#e4f2ef;
+    --coral:#ff9b7b;
+    --linea: rgba(43,38,33,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--papel);
+    color:var(--tinta);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--naranja); color:#fff;}
+
+  h1,h2,h3,.brand{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--naranja-fuerte);
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.4rem clamp(1.2rem, 5vw, 3.5rem);
+    background:rgba(255,246,230,0);
+    transition:background 0.4s ease, padding 0.4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(255,246,230,0.94);
+    backdrop-filter:blur(6px);
+    padding:0.9rem clamp(1.2rem, 5vw, 3.5rem);
+    box-shadow:0 1px 0 var(--linea);
+  }
+  .logo-mark{
+    display:flex; align-items:center; gap:0.6rem;
+    font-size:1.15rem; letter-spacing:0.02em; color:var(--tinta);
+  }
+  .logo-mark .ring{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--naranja);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; font-size:0.9rem; color:#fff;
+  }
+  nav.links{
+    display:flex; gap:2.2rem; font-size:0.82rem; letter-spacing:0.03em;
+  }
+  nav.links a{ position:relative; padding-bottom:3px; color:var(--tinta-suave); transition:color .3s;}
+  nav.links a:hover{color:var(--naranja-fuerte);}
+  .call-pill{
+    display:flex; align-items:center; gap:0.5rem;
+    background:var(--teal);
+    padding:0.6rem 1.25rem;
+    border-radius:999px;
+    font-size:0.78rem; letter-spacing:0.02em;
+    color:#fff;
+    transition:background .3s ease, transform .3s ease;
+    white-space:nowrap;
+  }
+  .call-pill:hover{ background:#0f524e; transform:translateY(-1px);}
+
+  .hero{
+    position:relative; height:100svh; min-height:560px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:saturate(1.05) brightness(0.72);
+    transform:scale(1.08);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,20,15,0.25) 0%, rgba(20,20,15,0.15) 35%, rgba(20,20,15,0.65) 100%);
+  }
+  .hero-content{position:relative; z-index:2; padding:0 1.5rem; max-width:800px;}
+  .hero .eyebrow{margin-bottom:0.9rem; color:var(--coral);}
+  .hero h1{
+    font-size:clamp(2.8rem, 8vw, 5.4rem);
+    line-height:0.98;
+    color:#fff;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--coral); font-weight:400;
+  }
+  .hero p.tagline{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
+    font-size:clamp(1rem, 2vw, 1.25rem);
+    color:#fdf1e4;
+    margin-top:1.3rem;
+  }
+  .hero-actions{
+    margin-top:2.6rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:0.6rem;
+    padding:0.95rem 1.8rem; font-size:0.85rem; letter-spacing:0.02em;
+    border-radius:999px; transition:all .3s ease; cursor:pointer;
+  }
+  .btn-primary{background:var(--naranja); color:#fff;}
+  .btn-primary:hover{background:var(--naranja-fuerte); transform:translateY(-2px);}
+  .btn-outline{border:1.5px solid #fff; color:#fff;}
+  .btn-outline:hover{background:#fff; color:var(--tinta); transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+    z-index:2; display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+    font-family:'Space Mono', monospace; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:#fdf1e4;
+  }
+  .scroll-cue::after{
+    content:""; width:1px; height:34px; background:var(--coral);
+    animation:pulse-line 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-line{
+    0%,100%{opacity:0.3; transform:scaleY(0.6); transform-origin:top;}
+    50%{opacity:1; transform:scaleY(1); transform-origin:top;}
+  }
+
+  section{padding:clamp(3.5rem,9vw,6.5rem) clamp(1.2rem, 6vw, 4rem);}
+  .section-head{max-width:640px; margin:0 0 3rem;}
+  .section-head h2{font-size:clamp(1.9rem, 4vw, 2.8rem); margin-top:0.5rem; line-height:1.1;}
+  .section-head p{color:var(--tinta-suave); margin-top:1rem; font-size:1.02rem; line-height:1.7; max-width:52ch;}
+
+  #cocina{background:var(--papel-alt);}
+  .cocina{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:3.5rem; align-items:center;
+  }
+  .cocina-text .firma{
+    margin-top:2rem; display:flex; align-items:center; gap:1rem;
+  }
+  .firma .sello{
+    width:60px; height:60px; border-radius:50%; background:var(--teal-suave); border:2px solid var(--teal);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'Space Mono',monospace; font-size:0.5rem; letter-spacing:0.04em; color:var(--teal);
+    line-height:1.2; flex-shrink:0;
+  }
+  .firma span.txt{font-size:0.85rem; color:var(--tinta-suave); font-style:italic; font-family:'Fraunces',serif;}
+
+  .galeria-mosaico{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-template-rows:repeat(4,60px);
+    gap:0.7rem;
+  }
+  .galeria-mosaico figure{ position:relative; overflow:hidden; border-radius:14px; }
+  .galeria-mosaico img{width:100%; height:100%; object-fit:cover; transition:transform .7s ease;}
+  .galeria-mosaico figure:hover img{transform:scale(1.07);}
+  .g1{grid-column:1/4; grid-row:1/4;}
+  .g2{grid-column:4/7; grid-row:1/3;}
+  .g3{grid-column:4/6; grid-row:3/5;}
+  .g4{grid-column:6/7; grid-row:3/5;}
+  .g5{grid-column:1/4; grid-row:4/5;}
+
+  .platos-head{display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;}
+  .platos-grid{
+    margin-top:3rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem;
+  }
+  .plato-card{
+    position:relative; border-radius:18px; overflow:hidden; aspect-ratio:4/5;
+    background:var(--papel-alt);
+  }
+  .plato-card img{width:100%; height:100%; object-fit:cover; transition:transform .8s ease;}
+  .plato-card:hover img{transform:scale(1.08);}
+  .plato-card .etiqueta{
+    position:absolute; left:0; right:0; bottom:0; padding:1.4rem 1.3rem 1.1rem;
+    background:linear-gradient(to top, rgba(30,25,20,0.85), transparent);
+  }
+  .plato-card .etiqueta .cat{font-family:'Space Mono',monospace; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--coral);}
+  .plato-card .etiqueta h3{font-size:1.2rem; margin-top:0.3rem; font-weight:500; color:#fff;}
+
+  #carta{background:var(--teal-suave);}
+  .carta-wrap{
+    background:#fff;
+    border-radius:22px;
+    padding:clamp(2rem,5vw,3.8rem);
+    position:relative;
+    box-shadow:0 12px 32px rgba(20,107,102,0.08);
+  }
+  .carta-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:3rem;}
+  .carta-col h3{
+    font-size:1rem; text-transform:uppercase; letter-spacing:0.1em; font-family:'Space Mono',monospace; font-weight:700;
+    color:var(--naranja-fuerte); margin-bottom:1.4rem; padding-bottom:0.8rem; border-bottom:2px solid var(--teal-suave);
+  }
+  .plato-linea{display:flex; align-items:baseline; gap:0.4rem; margin-bottom:1.15rem;}
+  .plato-linea .nombre{font-family:'Fraunces',serif; font-size:1.02rem; white-space:nowrap;}
+  .plato-linea .puntos{flex:1; border-bottom:1px dotted var(--tinta-suave); transform:translateY(-4px); opacity:0.4;}
+  .plato-linea .precio{font-family:'Space Mono',monospace; font-size:0.9rem; color:var(--teal); white-space:nowrap;}
+  .plato-linea small{display:block; font-size:0.78rem; color:var(--tinta-suave); font-weight:300; margin-top:0.15rem;}
+  .carta-nota{margin-top:2.4rem; text-align:center; font-size:0.85rem; color:var(--tinta-suave); font-style:italic; font-family:'Fraunces',serif;}
+
+  .ubicacion{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:0; border-radius:22px; overflow:hidden;
+    box-shadow:0 12px 32px rgba(43,38,33,0.08);
+  }
+  .ubicacion-info{
+    background:#fff; padding:clamp(2.2rem,5vw,3.5rem); display:flex; flex-direction:column; justify-content:center; gap:1.7rem;
+  }
+  .dato{display:flex; gap:1rem;}
+  .dato .icono{
+    width:40px; height:40px; border-radius:50%; background:var(--teal-suave); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; color:var(--teal); font-size:1.1rem;
+  }
+  .dato h4{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--naranja-fuerte); font-family:'Space Mono',monospace; margin-bottom:0.35rem;}
+  .dato p{font-size:0.95rem; color:var(--tinta); line-height:1.55;}
+  .horario-tabla{display:grid; grid-template-columns:auto auto; gap:0.15rem 1rem; font-size:0.92rem;}
+  .horario-tabla .dia{color:var(--tinta-suave);}
+  .horario-tabla .dia.hoy{color:var(--naranja-fuerte); font-weight:500;}
+  .aviso-tel{
+    background:var(--papel-alt); border-radius:14px; padding:1rem 1.2rem; font-size:0.88rem; color:var(--tinta-suave);
+    border-left:3px solid var(--naranja);
+  }
+  .llamar-grande{
+    margin-top:0.4rem;
+    display:flex; align-items:center; justify-content:center; gap:0.7rem;
+    background:var(--teal); color:#fff;
+    padding:1.15rem 1.4rem; border-radius:999px;
+    font-size:0.95rem; letter-spacing:0.01em;
+    transition:all .3s ease;
+  }
+  .llamar-grande:hover{background:#0f524e; transform:translateY(-2px);}
+  .mapa-embed{ min-height:420px; }
+  .mapa-embed iframe{width:100%; height:100%; min-height:420px; border:0; display:block;}
+
+  footer{
+    background:var(--tinta); color:var(--papel);
+    padding:2.4rem clamp(1.2rem,6vw,4rem);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  }
+  footer .brand{font-size:1.05rem; color:#fff;}
+  footer p{font-size:0.78rem; color:#c9c2b8;}
+  .social{display:flex; gap:1.2rem; font-size:0.78rem;}
+  .social a{color:#c9c2b8; transition:color .3s;}
+  .social a:hover{color:var(--coral);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (max-width:920px){
+    nav.links{display:none;}
+    .cocina{grid-template-columns:1fr;}
+    .galeria-mosaico{grid-template-rows:repeat(4,80px);}
+    .platos-grid{grid-template-columns:repeat(2,1fr);}
+    .carta-cols{grid-template-columns:1fr; gap:2.2rem;}
+    .ubicacion{grid-template-columns:1fr;}
+    .mapa-embed{min-height:320px;}
+    .mapa-embed iframe{min-height:320px;}
+  }
+  @media (max-width:560px){
+    .platos-grid{grid-template-columns:1fr 1fr;}
+    .galeria-mosaico{grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(5,90px);}
+    .g1{grid-column:1/3; grid-row:1/3;}
+    .g2{grid-column:1/2; grid-row:3/5;}
+    .g3{grid-column:2/3; grid-row:3/4;}
+    .g4{grid-column:2/3; grid-row:4/5;}
+    .g5{grid-column:1/3; grid-row:5/6;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo-mark">
+    <span class="ring">C</span>
+    <span class="brand">Casa Gastrobar</span>
+  </div>
+  <nav class="links">
+    <a href="#cocina">Cocina</a>
+    <a href="#platos">Platos</a>
+    <a href="#carta">Carta</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="call-pill" href="#ubicacion">📍 &nbsp;Cómo llegar</a>
+</header>
+
+<section class="hero">
+  <img src="IMG/Gemini_Generated_Image_oluj1zoluj1zoluj.png" alt="Plato principal de Casa Gastrobar">
+  <div class="hero-content">
+    <p class="eyebrow">Cocina de mercado · Meliana, Valencia</p>
+    <h1>Casa<br><em>Gastrobar</em></h1>
+    <p class="tagline">Bocados de siempre, ambiente de barrio y una mesa que siempre espera.</p>
+    <div class="hero-actions">
+      <a href="#ubicacion" class="btn btn-primary">📍 Cómo llegar</a>
+      <a href="#carta" class="btn btn-outline">Ver la carta</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Descubre</div>
+</section>
+
+<section id="cocina">
+  <div class="cocina reveal">
+    <div class="cocina-text">
+      <p class="eyebrow">Nuestra cocina</p>
+      <h2>Producto de siempre,<br>servido con cariño.</h2>
+      <p style="color:var(--tinta-suave); margin-top:1.1rem; line-height:1.75; max-width:46ch;">
+        En Casa Gastrobar cocinamos lo de toda la vida: bocadillos generosos, entrantes para compartir y platos que saben a casa. Un sitio sin postureo donde entrar tranquilo y salir con la barriga contenta.
+      </p>
+      <div class="firma">
+        <div class="sello">COCINA<br>DE<br>SIEMPRE</div>
+        <span class="txt">Cambiamos la pizarra según lo que llega fresco cada día.</span>
+      </div>
+    </div>
+    <div class="galeria-mosaico">
+      <figure class="g1"><img src="https://loremflickr.com/500/650/tapas,gourmet/all?lock=1" alt="Entrante de la casa"></figure>
+      <figure class="g2"><img src="https://loremflickr.com/500/300/sandwich,gourmet/all?lock=2" alt="Bocadillo gourmet"></figure>
+      <figure class="g3"><img src="https://loremflickr.com/300/300/tapas,spain/all?lock=3" alt="Tapa española"></figure>
+      <figure class="g4"><img src="https://loremflickr.com/250/300/orange,valencia/all?lock=4" alt="Detalle mediterráneo"></figure>
+      <figure class="g5"><img src="https://loremflickr.com/500/180/grilled,meat/all?lock=5" alt="Plato a la brasa"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="platos">
+  <div class="platos-head reveal">
+    <div class="section-head" style="margin-bottom:0;">
+      <p class="eyebrow">Directo de cocina</p>
+      <h2>Algunos de nuestros platos</h2>
+      <p>Una muestra de lo que sale por la ventanilla cada día. La carta completa cambia con la temporada.</p>
+    </div>
+  </div>
+  <div class="platos-grid">
+    <div class="plato-card reveal">
+      <img src="https://loremflickr.com/500/650/sandwich,gourmet,food/all?lock=6" alt="Bocadillo de la casa">
+      <div class="etiqueta"><span class="cat">Bocadillos</span><h3>Bocadillo de la casa</h3></div>
+    </div>
+    <div class="plato-card reveal">
+      <img src="https://loremflickr.com/500/650/tapas,appetizer/all?lock=7" alt="Entrante de temporada">
+      <div class="etiqueta"><span class="cat">Entrantes</span><h3>Tabla de temporada</h3></div>
+    </div>
+    <div class="plato-card reveal">
+      <img src="https://loremflickr.com/500/650/grilled,steak,restaurant/all?lock=8" alt="Plato a la brasa">
+      <div class="etiqueta"><span class="cat">Principales</span><h3>A la brasa lenta</h3></div>
+    </div>
+    <div class="plato-card reveal">
+      <img src="https://loremflickr.com/500/650/seafood,tapas/all?lock=9" alt="Marisco fresco">
+      <div class="etiqueta"><span class="cat">Entrantes</span><h3>Marisco del día</h3></div>
+    </div>
+    <div class="plato-card reveal">
+      <img src="https://loremflickr.com/500/650/dessert,elegant/all?lock=10" alt="Postre de la casa">
+      <div class="etiqueta"><span class="cat">Postres</span><h3>Dulce de la abuela</h3></div>
+    </div>
+    <div class="plato-card reveal">
+      <img src="https://loremflickr.com/500/650/coffee,bar,drink/all?lock=11" alt="Café de la casa">
+      <div class="etiqueta"><span class="cat">Barra</span><h3>Café de sobremesa</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="carta">
+  <div class="section-head reveal">
+    <p class="eyebrow">La comanda</p>
+    <h2>Carta</h2>
+    <p>Precios orientativos. Pregunta en barra por la pizarra del día.</p>
+  </div>
+  <div class="carta-wrap reveal">
+    <div class="carta-cols">
+      <div class="carta-col">
+        <h3>Bocadillos</h3>
+        <div class="plato-linea"><span class="nombre">Lomo, pimientos y queso curado</span><span class="puntos"></span><span class="precio">6,90€</span></div>
+        <div class="plato-linea"><span class="nombre">Secreto ibérico y cebolla confitada</span><span class="puntos"></span><span class="precio">7,50€</span></div>
+        <div class="plato-linea"><span class="nombre">Calamares y alioli de la casa</span><span class="puntos"></span><span class="precio">6,50€</span><small>Con pan del día</small></div>
+      </div>
+      <div class="carta-col">
+        <h3>Entrantes</h3>
+        <div class="plato-linea"><span class="nombre">Croquetas de jamón</span><span class="puntos"></span><span class="precio">8,00€</span></div>
+        <div class="plato-linea"><span class="nombre">Pimientos de temporada asados</span><span class="puntos"></span><span class="precio">7,20€</span></div>
+        <div class="plato-linea"><span class="nombre">Tabla de quesos del pueblo</span><span class="puntos"></span><span class="precio">12,50€</span><small>Para compartir</small></div>
+      </div>
+      <div class="carta-col">
+        <h3>Principales</h3>
+        <div class="plato-linea"><span class="nombre">Carrillera al vino tinto</span><span class="puntos"></span><span class="precio">14,90€</span></div>
+        <div class="plato-linea"><span class="nombre">Arroz de la casa</span><span class="puntos"></span><span class="precio">13,50€</span><small>Mínimo dos personas</small></div>
+        <div class="plato-linea"><span class="nombre">Pescado del día a la brasa</span><span class="puntos"></span><span class="precio">15,90€</span></div>
+      </div>
+    </div>
+    <p class="carta-nota">— Platos elaborados al momento, con producto de proveedores locales —</p>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="section-head reveal">
+    <p class="eyebrow">Te esperamos</p>
+    <h2>Ubicación y horario</h2>
+  </div>
+  <div class="ubicacion reveal">
+    <div class="ubicacion-info">
+      <div class="dato">
+        <div class="icono">📍</div>
+        <div>
+          <h4>Dirección</h4>
+          <p>46133 Meliana, Valencia<br>GJMX+2C Meliana</p>
+        </div>
+      </div>
+      <div class="dato">
+        <div class="icono">🕒</div>
+        <div>
+          <h4>Horario</h4>
+          <div class="horario-tabla">
+            <span class="dia">Lunes</span><span>6:00–17:00</span>
+            <span class="dia">Martes</span><span>6:00–17:00</span>
+            <span class="dia">Miércoles</span><span>6:00–17:00</span>
+            <span class="dia">Jueves</span><span>6:00–17:00</span>
+            <span class="dia">Viernes</span><span>6:00–17:00</span>
+            <span class="dia">Sábado</span><span>6:00–12:00</span>
+            <span class="dia">Domingo</span><span>Abierto 24 horas</span>
+          </div>
+        </div>
+      </div>
+      <div class="aviso-tel">☎ Teléfono próximamente — de momento puedes pasarte directamente o encontrarnos en el mapa.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=GJMX%2B2C+Meliana" target="_blank" rel="noopener" class="llamar-grande">📍 Cómo llegar en Google Maps</a>
+    </div>
+    <div class="mapa-embed">
+      <iframe
+        src="https://www.google.com/maps?q=GJMX%2B2C+Meliana,+Valencia&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación de Casa Gastrobar">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand">Casa Gastrobar</span>
+  <p>© 2026 Casa Gastrobar · Meliana, Valencia</p>
+  <div class="social">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
